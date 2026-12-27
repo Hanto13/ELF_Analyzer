@@ -15,7 +15,9 @@ long get_the_file_size(FILE *file) {
 }
 
 
-bool magic_number(char *buffer, char elf_magic[]) {
+bool magic_number(char *buffer) {
+
+    char elf_magic[] = {0x7F, 0x45, 0x4C, 0x46};
 
     if (memcmp(buffer,elf_magic, 4) != 0)
     {

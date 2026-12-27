@@ -1,7 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "../include/function.h"
+#include <elf.h>
+#include "../include/function/main_function.h"
+#include "../include/elf_header/elf_header_func.h"
 
 
 int main(int argc, char *argv[]) {
@@ -43,18 +45,21 @@ int main(int argc, char *argv[]) {
     */
 
     // GET THE MAGIC NUMBER
-
-    char elf_magic[] = {0x7F, 0x45, 0x4C, 0x46};
-
     
-    if (!magic_number(buffer,elf_magic))
+    if (!magic_number(buffer))
     {
         perror("Error: the file is not ELF format");
         exit(EXIT_FAILURE);
     }
-    
+
+
+    // GET THE INTERPRETER BYTES
+    char *ident_bytes = get_the_ident_bytes(buffer);
+
+
 
     fclose(file);
+    free(ident_bytes);
     free(buffer);
 
    
